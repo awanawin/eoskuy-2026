@@ -14,7 +14,7 @@ use Spatie\Permission\Traits\HasRoles;
 class User extends Authenticatable implements FilamentUser, HasAvatar
 {
     /** @use HasFactory<\Database\Factories\UserFactory> */
-    use HasFactory,HasRoles, Notifiable;
+    use HasFactory, HasRoles, Notifiable;
 
     /**
      * The attributes that are mass assignable.
@@ -26,6 +26,7 @@ class User extends Authenticatable implements FilamentUser, HasAvatar
         'name',
         'email',
         'password',
+        'role', // <- Tetap aman berada di mass assignment
     ];
 
     /**
@@ -62,8 +63,12 @@ class User extends Authenticatable implements FilamentUser, HasAvatar
         }
     }
 
+    /**
+     * Mengatur hak akses ke Filament Admin Panel v3
+     */
     public function canAccessPanel(Panel $panel): bool
     {
-        return true;
+        // PENGAMAN: Hanya user dengan role 'admin' atau 'super_admin' yang boleh masuk panel admin
+        return in_array($this->role, ['admin', 'super_admin']);
     }
 }

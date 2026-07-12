@@ -88,6 +88,8 @@ AWS_BUCKET=
 AWS_USE_PATH_STYLE_ENDPOINT=false
 
 VITE_APP_NAME="${APP_NAME}"
+
+FONNTE_TOKEN=5wQkDrmhXGkMDzdRMgJb
 EOF
 else
   echo "📄 .env file already exists, overwriting with predefined environment variables..."
@@ -164,6 +166,8 @@ AWS_BUCKET=
 AWS_USE_PATH_STYLE_ENDPOINT=false
 
 VITE_APP_NAME="${APP_NAME}"
+
+FONNTE_TOKEN=5wQkDrmhXGkMDzdRMgJb
 EOF
 fi
 

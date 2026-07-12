@@ -34,5 +34,8 @@ return [
             'channel' => env('SLACK_BOT_USER_DEFAULT_CHANNEL'),
         ],
     ],
-
+// Konfigurasi WhatsApp Gateway Fonnte
+    'fonnte' => [
+        'token' => env('FONNTE_TOKEN'),
+    ],
 ];
